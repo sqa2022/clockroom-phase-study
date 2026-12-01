@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efeee7">
+  <title>Clockroom · phase study</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Clockroom</div>
+    <div class="tag">PATTERN INSTRUMENT</div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>Phase study</h1><p>Move one clock. Hear where two pulses land together.</p></div>
+      <button type="button" id="export">Export MIDI <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="workbench">
+      <section class="score" aria-labelledby="score-title">
+        <div class="score-head">
+          <div><h2 id="score-title">Pulse score</h2><div class="meter">4/4 <span></span> ONE BAR</div></div>
+          <div class="transport">
+            <label class="tempo"><input id="bpm" type="number" min="40" max="220" value="96" aria-label="Tempo in beats per minute"><span>BPM</span></label>
+            <button type="button" id="play" aria-pressed="false"><i class="play-symbol" aria-hidden="true"></i><span>Play</span></button>
+          </div>
+        </div>
+        <div class="ruler"><span>BEAT</span><div><b>1</b><b>2</b><b>3</b><b>4</b></div></div>
+        <div id="lanes" aria-label="Choose a clock to edit"></div>
+        <div class="align-row"><span id="pair-label">A + B</span><div class="align-grid" id="alignment" aria-hidden="true"></div></div>
+        <div class="score-foot"><span class="diamond" aria-hidden="true">◆</span> Shared attacks <span class="audible" id="audible">3 clocks audible</span></div>
+      </section>
+      <aside class="editor" aria-labelledby="edit-title">
+        <div class="edit-title"><div class="swatch" id="swatch" aria-hidden="true"></div><h2 id="edit-title">Clock B</h2></div>
+        <div class="input-line"><label for="pulses">Pulses per bar</label><select id="pulses"></select></div>
+        <div class="phase-controls">
+          <label for="phase">Phase <span id="phase-amount">0 beats</span></label>
+          <div class="slider-line"><button type="button" id="earlier" aria-label="Move one step earlier">−</button><input id="phase" type="range" value="0" min="0" max="15"><button type="button" id="later" aria-label="Move one step later">+</button></div>
+          <div class="step-size">One step = 1/12 of a beat</div>
+        </div>
+        <div class="input-line"><label for="reference">Compare with</label><select id="reference"></select></div>
+        <div class="input-line mute"><label for="muted">Mute this clock</label><input type="checkbox" id="muted"></div>
+        <div class="readout" aria-live="polite" aria-atomic="true"><h3>Shared attacks</h3><strong id="count"></strong><p id="positions"></p></div>
+      </aside>
+    </div>
+  </main>
+  <p id="notice" role="status" class="notice"></p>
+</body>
+</html>
